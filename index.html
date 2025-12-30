@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🧠 تحدّي الذاكرة الجغرافية</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-brain"></i> تحدّي الذاكرة الجغرافية</h1>
+        <p class="subtitle">شاهد الموقع، تذكّره، ثمّ حدّده على الخريطة!</p>
+      </header>
+
+      <div class="game-stats">
+        <div class="stat-card">
+          <i class="fas fa-trophy"></i>
+          <span class="stat-label">النقاط</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-clock"></i>
+          <span class="stat-label">الوقت</span>
+          <span id="timer" class="stat-value">60</span>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-fire"></i>
+          <span class="stat-label">السلسلة</span>
+          <span id="streak" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-brain"></i>
+          <span class="stat-label">الدقة</span>
+          <span id="accuracy" class="stat-value">0%</span>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <button id="start-game" class="btn start-btn">
+          <i class="fas fa-play"></i> بدء اللعبة
+        </button>
+        <button id="pause-game" class="btn pause-btn">
+          <i class="fas fa-pause"></i> إيقاف مؤقت
+        </button>
+        <button id="reset-game" class="btn reset-btn">
+          <i class="fas fa-redo"></i> إعادة تعيين
+        </button>
+        <button id="hint-btn" class="btn hint-btn">
+          <i class="fas fa-lightbulb"></i> تلميح (-5)
+        </button>
+      </div>
+
+      <div class="game-area">
+        <div class="question-box">
+          <h2 id="question">🏳️ اختر مستوى الصعوبة وابدأ اللعبة</h2>
+          <div class="memory-phase" id="memory-phase">
+            <div class="phase" id="view-phase">
+              <i class="fas fa-eye"></i>
+              <span>شاهد الموقع</span>
+              <div class="countdown" id="view-countdown"></div>
+            </div>
+            <div class="phase" id="remember-phase">
+              <i class="fas fa-brain"></i>
+              <span>تذكّر</span>
+              <div class="countdown" id="remember-countdown"></div>
+            </div>
+            <div class="phase" id="answer-phase">
+              <i class="fas fa-mouse-pointer"></i>
+              <span>حدّد الموقع</span>
+              <div class="countdown" id="answer-countdown"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <div id="world-map"></div>
+          <div class="overlay" id="memory-overlay">
+            <div class="overlay-content">
+              <i class="fas fa-eye-slash"></i>
+              <h3>الخريطة مخفية</h3>
+              <p>تذكّر موقع <span id="hidden-country">الدولة</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="difficulty-controls">
+        <h3><i class="fas fa-sliders-h"></i> مستوى الصعوبة</h3>
+        <div class="difficulty-options">
+          <div class="difficulty-option" data-level="easy">
+            <div class="difficulty-icon"><i class="fas fa-baby"></i></div>
+            <div class="difficulty-info">
+              <h4>سهل</h4>
+              <p>10 دول • 5 ثواني مشاهدة</p>
+            </div>
+          </div>
+          <div class="difficulty-option" data-level="medium">
+            <div class="difficulty-icon"><i class="fas fa-user"></i></div>
+            <div class="difficulty-info">
+              <h4>متوسط</h4>
+              <p>20 دولة • 4 ثواني مشاهدة</p>
+            </div>
+          </div>
+          <div class="difficulty-option" data-level="hard">
+            <div class="difficulty-icon"><i class="fas fa-user-ninja"></i></div>
+            <div class="difficulty-info">
+              <h4>صعب</h4>
+              <p>30 دولة • 3 ثواني مشاهدة</p>
+            </div>
+          </div>
+          <div class="difficulty-option" data-level="memory">
+            <div class="difficulty-icon"><i class="fas fa-brain"></i></div>
+            <div class="difficulty-info">
+              <h4>ذاكرة</h4>
+              <p>15 دولة • 3 ثواني مشاهدة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <h3><i class="fas fa-graduation-cap"></i> كيف تلعب</h3>
+        <div class="instruction-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>شاهد الموقع</h4>
+              <p>ستظهر الدولة وموقعها على الخريطة لفترة قصيرة</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>تذكّر</h4>
+              <p>الخريطة ستختفي، حاول تذكر موقع الدولة</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>حدّد</h4>
+              <p>انقر على الموقع الذي تتذكره للتحقق من إجابتك</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://d3js.org/topojson.v3.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
